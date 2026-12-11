@@ -177,7 +177,7 @@ def main():
 # Step 8: Execute application
 
 if __name__ == "__main__":
-    main()
+    main(display_summary(students))
 
 """Step 4: Run the application
 Click the Run button on the code cell.
@@ -237,3 +237,14 @@ Testing conclusion:
 
 The application successfully loads student information from a CSV file, displays student records, calculates average marks and identifies pass or fail results. The summary provides the total number of students, average marks, passed students and failed students.
 """
+# Feature: Display highest and lowest marks
+
+def display_highest_lowest(students):
+
+    highest = max(students, key=lambda x: x["Mark"])
+    lowest = min(students, key=lambda x: x["Mark"])
+
+    print("\n--- HIGHEST AND LOWEST MARKS ---")
+
+    print("Highest:", highest["Name"], highest["Mark"])
+    print("Lowest:", lowest["Name"], lowest["Mark"])
